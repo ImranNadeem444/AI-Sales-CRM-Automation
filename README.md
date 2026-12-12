@@ -1,0 +1,98 @@
+AI Sales CRM Automation
+
+An end-to-end, AI-driven sales pipeline built on n8n. It automates both sides of B2B revenue operations:
+• Inbound: Qualifies every incoming inquiry with Google Gemini, scores and tiers it, deduplicates records in a CRM data store, and replies to the prospect by Gmail and WhatsApp within seconds.
+• Outbound: Discovers local businesses on Google Maps via Serper, audits their websites for conversion and SEO gaps, writes a tailored sales pitch with AI, and contacts them automatically.
+Every step alerts the sales manager with structured intelligence so no lead slips through.
+
+Highlights
+
+• Deterministic AI Lead Qualification: Google Gemini analyzes each inquiry and returns strict structured JSON (tier, score 0–100, summary, email_subject, email_body).
+• HOT / WARM / COLD Routing: Leads are automatically tiered based on budget thresholds and AI intent scoring.
+• CRM Memory with Deduplication: Queries existing records in n8n Data Tables by email before writing—returning leads are updated in place while net-new leads are inserted.
+• Multi-Channel Engagement: Dispatches personalized replies via Gmail (OAuth2) and WhatsApp (GREEN-API).
+• Automated Outbound Prospecting: Queries Google Maps via Serper, scrapes live websites, extracts contact emails and chat/SEO signals via JavaScript, and handles businesses with or without websites.
+• 2-Layer Fault Tolerance: Combines node-level auto-retries (Retry On Fail + On Error: Continue) with a decoupled Error Trigger monitoring workflow for real-time crash alerts.
+
+Architecture
+
+
+1. Inbound Pipeline: From Inquiry to Qualified Lead
+
+text
+Sales Inquiry Form
+  -> Clean & Normalize Inputs
+  -> AI Lead Qualification (Gemini + Structured Output Parser)
+  -> Check Budget Threshold -> Tag HOT Lead / Tag COLD Lead
+  -> Lookup Existing Lead (CRM Data Table)
+     -> Exists: Update Existing Lead
+     -> New: Insert New Lead
+  -> Send Customer Email (Gmail)
+  -> Send Customer WhatsApp (GREEN-API)
+  -> Alert Sales Manager (Gmail)
+Use code with caution.
+
+2. Outbound Pipeline: From Google Maps to Personalized Pitch
+
+text
+Prospecting Form (Niche + Location + Batch Limit)
+  -> Search Google Maps (Serper API)
+  -> Split Out -> Limit
+  -> Has Website?
+     -> Yes: Audit Prospect Website (HTTP Request)
+     -> No: Continue to Merge
+  -> Merge (Append)
+  -> Extract Audit Signals (JavaScript: email regex, chat widget & SEO check)
+  -> Outbound AI Sales Strategist (Gemini + Structured Output Parser)
+  -> Save Outbound Lead (CRM Data Table)
+  -> Send Outbound WhatsApp (GREEN-API)
+  -> Has Public Email? -> Send Prospect Pitch Email (Gmail)
+  -> Alert Sales Manager Outbound (Gmail)
+Use code with caution.
+
+3. Global Error Monitoring
+
+text
+Error Trigger (Linked via Workflow Settings)
+  -> Send Diagnostic Crash Alert (Gmail: Workflow Name, Failed Node, Error Message, Execution URL)
+Use code with caution.
+
+Tech Stack
+
+
+Layer	Technology
+Orchestration
+	n8n
+AI / LLM
+	Google Gemini 2.5 Flash (LangChain nodes in n8n)
+Structured Output
+	n8n Structured Output Parser
+CRM Storage
+	n8n Data Tables (leads)
+Email Delivery
+	Gmail API (OAuth2)
+WhatsApp Automation
+	GREEN-API
+Lead Discovery
+	Serper.dev (Google Maps Places API)
+Custom Parsing
+	JavaScript (Code node)
+
+
+AI Output Schema (Inbound)
+
+json
+{
+  "tier": "HOT",
+  "score": 90,
+  "summary": "Short qualification summary of the lead",
+  "email_subject": "Personalized subject line",
+  "email_body": "Personalized reply to the prospect"
+}
+Use code with caution.
+
+Author
+
+Imran Nadeem
+AI Automation Engineer | n8n & LLM Workflow Specialist
+Email: imranf22nadeem@gmail.com
