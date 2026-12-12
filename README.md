@@ -3,6 +3,7 @@ AI Sales CRM Automation
 An end-to-end, AI-driven sales pipeline built on n8n. It automates both sides of B2B revenue operations:
 
 • Inbound: Qualifies every incoming inquiry with Google Gemini, scores and tiers it, deduplicates records in a CRM data store, and replies to the prospect by Gmail and WhatsApp within seconds.
+
 • Outbound: Discovers local businesses on Google Maps via Serper, audits their websites for conversion and SEO gaps, writes a tailored sales pitch with AI, and contacts them automatically.
 Every step alerts the sales manager with structured intelligence so no lead slips through.
 
