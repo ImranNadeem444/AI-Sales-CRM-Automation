@@ -1,6 +1,6 @@
 # AI Sales CRM Automation
 
-An end-to-end, AI-driven sales pipeline built on **n8n**. It automates both sides of B2B revenue operations:
+An end-to-end, **AI-driven sales pipeline** built on **n8n**. It automates both sides of B2B revenue operations:
 
 - **Inbound:** Qualifies every incoming inquiry with Google Gemini, scores and tiers it, deduplicates records in a CRM data store, and replies to the prospect by Gmail and WhatsApp within seconds.
 
@@ -26,9 +26,17 @@ Every step alerts the sales manager with structured intelligence so no lead slip
 
 ---
 
-## Architecture
+## Architecture & Workflow Screenshots
 
 ### 1. Inbound Pipeline: From Inquiry to Qualified Lead
+
+**Lead Qualification & CRM Automation**
+
+This workflow processes incoming sales inquiries, qualifies leads using Google Gemini, checks budget thresholds, prevents duplicate CRM records, and sends personalized customer responses.
+
+![Inbound n8n Workflow](1.png)
+
+**Workflow Process:**
 
 ```text
 Sales Inquiry Form
@@ -65,6 +73,14 @@ Alert Sales Manager (Gmail)
 ```
 
 ### 2. Outbound Pipeline: From Google Maps to Personalized Pitch
+
+**Automated Business Prospecting & Sales Outreach**
+
+This workflow discovers local businesses using Google Maps via Serper, audits their websites, extracts relevant business information, generates personalized sales pitches using Google Gemini, and automates outreach.
+
+![Outbound n8n Workflow](2.png)
+
+**Workflow Process:**
 
 ```text
 Prospecting Form
@@ -103,14 +119,20 @@ Send Outbound WhatsApp (GREEN-API)
        v
 Has Public Email?
        |
-       v
-Send Prospect Pitch Email (Gmail)
+       +----> Yes: Send Prospect Pitch Email (Gmail)
        |
-       v
-Alert Sales Manager Outbound (Gmail)
+       +----> Alert Sales Manager Outbound (Gmail)
 ```
 
 ### 3. Global Error Monitoring
+
+**Automated Error Detection & Email Alerts**
+
+This workflow monitors failures across the automation workflows using an Error Trigger and sends diagnostic crash alerts through Gmail.
+
+![Global Error Monitoring Workflow](3.png)
+
+**Workflow Process:**
 
 ```text
 Error Trigger (Linked via Workflow Settings)
@@ -143,6 +165,8 @@ Execution URL
 ---
 
 ## AI Output Schema (Inbound)
+
+Google Gemini analyzes incoming sales inquiries and returns structured JSON containing the lead tier, score, summary, and personalized email response.
 
 ```json
 {
